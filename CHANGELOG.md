@@ -6,10 +6,15 @@
 
 - `ratatui-textarea`: 0.9.3 → 0.9.4 ([#335](https://github.com/CramBL/mdns-scanner/pull/335))
 - `log`: 0.4.34 → 0.4.35 ([#335](https://github.com/CramBL/mdns-scanner/pull/335))
-- `smallvec`: 1.16.4 → 1.16.5 ([#336](https://github.com/CramBL/mdns-scanner/pull/336))
-- `toml`: 1.1.8+spec-1.1.0 → 1.2.1+spec-1.1.0 ([#336](https://github.com/CramBL/mdns-scanner/pull/336))
-- `toml_edit`: 0.25.17+spec-1.1.0 → 0.25.19+spec-1.1.0 ([#336](https://github.com/CramBL/mdns-scanner/pull/336))
-- `zip`: 9.1.3 → 9.5.1 ([#336](https://github.com/CramBL/mdns-scanner/pull/336))
+- `regex`: 1.13.1 → 1.13.2 ([#338](https://github.com/CramBL/mdns-scanner/pull/338))
+- `rlimit`: 0.11.0 → 0.12.0 ([#338](https://github.com/CramBL/mdns-scanner/pull/338))
+- `smallvec`: 1.16.4 → 1.16.6 ([#338](https://github.com/CramBL/mdns-scanner/pull/338))
+- `toml`: 1.1.8+spec-1.1.0 → 1.2.3+spec-1.1.0 ([#338](https://github.com/CramBL/mdns-scanner/pull/338))
+- `toml_edit`: 0.25.17+spec-1.1.0 → 0.25.21+spec-1.1.0 ([#338](https://github.com/CramBL/mdns-scanner/pull/338))
+- `rstest`: 0.28.0 → 0.29.0 ([#338](https://github.com/CramBL/mdns-scanner/pull/338))
+- `hickory-proto`: 0.26.3 → 0.26.4 ([#338](https://github.com/CramBL/mdns-scanner/pull/338))
+- `anyhow`: 1.0.104 → 1.0.105 ([#338](https://github.com/CramBL/mdns-scanner/pull/338))
+- `zip`: 9.1.3 → 9.8.2 ([#338](https://github.com/CramBL/mdns-scanner/pull/338))
 
 ## [1.0.2] - 2026-10-29
 
