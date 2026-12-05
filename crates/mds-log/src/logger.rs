@@ -1,4 +1,4 @@
-use chrono::format::{DelayedFormat, StrftimeItems};
+use jiff::{ZonedDateTime, fmt::strtime};
 use parking_lot::RwLock;
 use std::sync::{
     Arc,
@@ -6,6 +6,8 @@ use std::sync::{
 };
 
 use super::{LogLevel, LogMessage};
+
+const LOG_TIMESTAMP_FORMAT: &str = "[%H:%M:%S%.3f]";
 
 /// Initialize the global logger
 pub fn setup_logger(level: LogLevel) -> (Logger, Receiver<LogMessage>) {
@@ -52,9 +54,8 @@ impl Logger {
         let _ = self.tx.send(LogMessage::new(level, msg));
     }
 
-    /// Generates a formatted timestamp for log messages.
-    fn timestamp(&self) -> DelayedFormat<StrftimeItems<'_>> {
-        chrono::Local::now().format("[%H:%M:%S%.3f]")
+    fn local_timestamp() -> strtime::Display<'static> {
+        ZonedDateTime::now().strftime(LOG_TIMESTAMP_FORMAT)
     }
 }
 
@@ -81,7 +82,7 @@ impl log::Log for Logger {
         if self.enabled(record.metadata()) {
             let level: LogLevel = record.level().into();
             let log_args = record.args();
-            let timestamp = self.timestamp();
+            let timestamp = Self::local_timestamp();
             let msg = format!("{timestamp} {log_args}");
             self.log_internal(level, msg);
         }
@@ -96,7 +97,30 @@ impl log::Log for Logger {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use jiff::{civil, tz::TimeZone};
     use log::{debug, error, info, trace, warn};
+    use rstest::rstest;
+
+    #[rstest]
+    #[case::truncates_to_milliseconds(123_987_654, "[09:04:07.123]")]
+    #[case::pads_zero_subsecond(0, "[09:04:07.000]")]
+    fn log_timestamp_format(#[case] subsec_nanosecond: i32, #[case] expected: &str) {
+        let zoned = civil::date(2026, 12, 5)
+            .at(9, 4, 7, subsec_nanosecond)
+            .to_zoned_datetime(TimeZone::UTC)
+            .unwrap();
+        assert_eq!(zoned.strftime(LOG_TIMESTAMP_FORMAT).to_string(), expected);
+    }
+
+    #[test]
+    fn local_timestamp_has_hh_mm_ss_mmm_shape() {
+        let timestamp = Logger::local_timestamp().to_string();
+        let shape: String = timestamp
+            .chars()
+            .map(|c| if c.is_ascii_digit() { 'd' } else { c })
+            .collect();
+        assert_eq!(shape, "[dd:dd:dd.ddd]", "timestamp: {timestamp}");
+    }
 
     #[test]
     fn test_logger_functionality() {
