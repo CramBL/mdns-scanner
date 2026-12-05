@@ -15,6 +15,8 @@
 - `hickory-proto`: 0.26.3 → 0.26.4 ([#339](https://github.com/CramBL/mdns-scanner/pull/339))
 - `anyhow`: 1.0.104 → 1.0.105 ([#339](https://github.com/CramBL/mdns-scanner/pull/339))
 - `zip`: 9.1.3 → 9.9.0 ([#339](https://github.com/CramBL/mdns-scanner/pull/339))
+- `url`: 2.5.8 → 2.5.9 ([#339](https://github.com/CramBL/mdns-scanner/pull/339))
+- `pin-project-lite`: 0.2.17 → 0.2.19 ([#339](https://github.com/CramBL/mdns-scanner/pull/339))
 
 ## [1.0.2] - 2026-10-29
 
